@@ -1,0 +1,60 @@
+package com.lamine.soap.config;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.servlet.ServletRegistrationBean;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.ws.config.annotation.EnableWs;
+import org.springframework.ws.config.annotation.WsConfigurerAdapter;
+import org.springframework.ws.transport.http.MessageDispatcherServlet;
+import org.springframework.ws.wsdl.wsdl11.DefaultWsdl11Definition;
+import org.springframework.xml.xsd.SimpleXsdSchema;
+import org.springframework.xml.xsd.XsdSchema;
+
+@EnableWs
+@Configuration
+public class SoapWebServiceConfig extends WsConfigurerAdapter {
+    @Value("${namespace.uri}")
+    private static String NAMESPACE_URI;
+
+    // Servlet configuration
+    @Bean
+    public ServletRegistrationBean<MessageDispatcherServlet> messageDispatcherServlet(ApplicationContext context) {
+        MessageDispatcherServlet servlet = new MessageDispatcherServlet();
+        servlet.setApplicationContext(context);
+        servlet.setTransformWsdlLocations(true);
+        return new ServletRegistrationBean<>(servlet, "/soapWS/*");
+    }
+
+    @Bean(name = "classesSchema")
+    public XsdSchema classesSchema() {
+        return new SimpleXsdSchema(new ClassPathResource("schema/classes.xsd"));
+    }
+
+    @Bean(name = "sectorsSchema")
+    public XsdSchema sectorsSchema() {
+        return new SimpleXsdSchema(new ClassPathResource("schema/sectors.xsd"));
+    }
+
+    @Bean(name = "classes")
+    public DefaultWsdl11Definition classesWsdl11Definition(XsdSchema classesSchema) {
+        DefaultWsdl11Definition definition = new DefaultWsdl11Definition();
+        definition.setSchema(classesSchema);
+        definition.setLocationUri("/soapWS");
+        definition.setPortTypeName("ClassesServicePort");
+        definition.setTargetNamespace(NAMESPACE_URI);
+        return definition;
+    }
+
+    @Bean(name = "sectors")
+    public DefaultWsdl11Definition sectorsWsdl11Definition(XsdSchema sectorsSchema) {
+        DefaultWsdl11Definition definition = new DefaultWsdl11Definition();
+        definition.setSchema(sectorsSchema);
+        definition.setLocationUri("/soapWS");
+        definition.setPortTypeName("SectorsServicePort");
+        definition.setTargetNamespace(NAMESPACE_URI);
+        return definition;
+    }
+}
