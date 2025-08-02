@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://lamine.com/soap"
+           targetNamespace="http://lamine.com/soap"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="SectorType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="name" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="GetSectorRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetSectorResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="sector" type="tns:SectorType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateSectorRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="sector" type="tns:SectorType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateSectorResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="sector" type="tns:SectorType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetAllSectorsRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="GetAllSectorsResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="sectors" type="tns:SectorType" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

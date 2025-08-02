@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:tns="http://lamine.com/soap"
+           targetNamespace="http://lamine.com/soap"
+           elementFormDefault="qualified">
+
+    <xs:complexType name="ClassesType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="className" type="xs:string"/>
+            <xs:element name="description" type="xs:string"/>
+            <xs:element name="sectorID" type="xs:long"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:element name="GetClasseRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetClasseResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="classe" type="tns:ClassesType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateClasseRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="classe" type="tns:ClassesType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateClasseResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="classe" type="tns:ClassesType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="GetAllClassesRequest">
+        <xs:complexType/>
+    </xs:element>
+
+    <xs:element name="GetAllClassesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="classes" type="tns:ClassesType" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>
