@@ -1,13 +1,14 @@
 package com.lamine.soap.service;
 
+import java.util.List;
 
-import com.lamine.soap.entity.SectorEntity;
-import com.lamine.soap.dao.ISectorDao;
-import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
+import com.lamine.soap.dao.ISectorDao;
+import com.lamine.soap.entity.SectorEntity;
+import com.lamine.soap.exception.NotFoundException;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
@@ -18,8 +19,9 @@ public class SectorService implements ISectorService {
         return sectorDao.save(sector);
     }
 
-    public Optional<SectorEntity> getSectorById(Long id) {
-        return sectorDao.findById(id);
+    public SectorEntity getSectorById(Long id) {
+        return sectorDao.findById(id)
+                .orElseThrow(() -> new NotFoundException("Sector with ID " + id + " not found"));
     }
 
     public List<SectorEntity> getAllSectors() {
