@@ -1,31 +1,36 @@
 package com.lamine.soap.service;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import com.lamine.soap.dao.IClasseDao;
 import com.lamine.soap.dao.ISectorDao;
 import com.lamine.soap.entity.ClasseEntity;
-import com.lamine.soap.entity.SectorEntity;
-import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
+import com.lamine.soap.exception.NotFoundException;
+import com.lamine.soap.exception.ValidationException;
 
-import java.util.List;
-import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
 public class ClasseService implements IClasseService {
     private final IClasseDao classeDao;
-    private final ISectorDao sectorRepository;
+    private final ISectorDao sectorDao;
 
-    public ClasseEntity createClass(ClasseEntity classe) {
-        // Vérification de l'existence du secteur
-        SectorEntity sector = sectorRepository.findById(classe.getSector().getId())
-                .orElseThrow(() -> new IllegalArgumentException("Sector not found"));
-        classe.setSector(sector);
+    public ClasseEntity createClasse(ClasseEntity classe) {
+        Long sectorId = classe.getSector().getId();
+
+        if (!sectorDao.existsById(sectorId)) {
+            throw new ValidationException("Sector with ID " + sectorId + " does not exist");
+        }
+
         return classeDao.save(classe);
     }
 
-    public Optional<ClasseEntity> getClassById(Long id) {
-        return classeDao.findById(id);
+    public ClasseEntity getClasseById(Long id) {
+        return classeDao.findById(id)
+                .orElseThrow(() -> new NotFoundException("Class with ID " + id + " does not exist"));
     }
 
     public List<ClasseEntity> getAllClasses() {
