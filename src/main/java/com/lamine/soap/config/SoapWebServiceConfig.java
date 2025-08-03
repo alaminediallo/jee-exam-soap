@@ -1,5 +1,7 @@
 package com.lamine.soap.config;
 
+import java.util.Properties;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.context.ApplicationContext;
@@ -8,18 +10,23 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.ws.config.annotation.EnableWs;
 import org.springframework.ws.config.annotation.WsConfigurerAdapter;
+import org.springframework.ws.soap.server.endpoint.SoapFaultDefinition;
+import org.springframework.ws.soap.server.endpoint.SoapFaultMappingExceptionResolver;
 import org.springframework.ws.transport.http.MessageDispatcherServlet;
 import org.springframework.ws.wsdl.wsdl11.DefaultWsdl11Definition;
 import org.springframework.xml.xsd.SimpleXsdSchema;
 import org.springframework.xml.xsd.XsdSchema;
 
+import com.lamine.soap.exception.DetailSoapFaultDefinitionExceptionResolver;
+import com.lamine.soap.exception.NotFoundException;
+import com.lamine.soap.exception.ValidationException;
+
 @EnableWs
 @Configuration
 public class SoapWebServiceConfig extends WsConfigurerAdapter {
     @Value("${namespace.uri}")
-    private static String NAMESPACE_URI;
+    private String NAMESPACE_URI;
 
-    // Servlet configuration
     @Bean
     public ServletRegistrationBean<MessageDispatcherServlet> messageDispatcherServlet(ApplicationContext context) {
         MessageDispatcherServlet servlet = new MessageDispatcherServlet();
@@ -56,5 +63,22 @@ public class SoapWebServiceConfig extends WsConfigurerAdapter {
         definition.setPortTypeName("SectorsServicePort");
         definition.setTargetNamespace(NAMESPACE_URI);
         return definition;
+    }
+
+    @Bean
+    public SoapFaultMappingExceptionResolver exceptionResolver() {
+        SoapFaultMappingExceptionResolver exceptionResolver = new DetailSoapFaultDefinitionExceptionResolver();
+
+        SoapFaultDefinition faultDefinition = new SoapFaultDefinition();
+        faultDefinition.setFaultCode(SoapFaultDefinition.SERVER);
+        exceptionResolver.setDefaultFault(faultDefinition);
+
+        Properties errorMappings = new Properties();
+        errorMappings.setProperty(NotFoundException.class.getName(), SoapFaultDefinition.CLIENT.toString());
+        errorMappings.setProperty(ValidationException.class.getName(), SoapFaultDefinition.CLIENT.toString());
+        exceptionResolver.setExceptionMappings(errorMappings);
+        // exceptionResolver.setOrder(1);
+
+        return exceptionResolver;
     }
 }
