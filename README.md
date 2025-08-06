@@ -37,7 +37,7 @@ Application Spring Boot exposant des services web SOAP pour la gestion des class
 | **Java**                | 17      | Langage principal       |
 | **Spring Boot**         | 3.4.6   | Framework web           |
 | **Spring Web Services** | -       | Services web SOAP       |
-| **Maven** (wrapper)     | 3.9     | Gestion des dépendances |
+| **Maven**               | 3.9     | Gestion des dépendances |
 | **MySQL**               | 8.0     | Base de données         |
 | **Spring Data JPA**     | -       | ORM / Persistance       |
 | **JAXB2**               | 3.1.0   | Génération XML/Java     |
